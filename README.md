@@ -35,6 +35,18 @@ Identifies an account in a Formance ledger.
 - **Forbidden**: dots (`.`), slashes (`/`), whitespace, null bytes, any other punctuation
 - **Examples**: `world`, `users:alice:checking`, `platform:fees`, `treasury-2026`
 
+### Ledger account type name
+
+Names an account type in a Formance ledger; this is distinct from an account address.
+
+- **Required**: must be non-empty
+- **Max length**: 256 Go string bytes (`LedgerAccountTypeNameMaxLength`), not Unicode characters
+- **Characters**: unrestricted, including whitespace and punctuation; no trimming, case conversion, or Unicode normalization
+- **Validation**: `ValidateLedgerAccountTypeName` returns `ErrLedgerAccountTypeNameRequired` or `ErrLedgerAccountTypeNameTooLong`, matchable with `errors.Is`
+- **Wire constraints**: UTF-8 validation required by protobuf serialization is separate from this invariant
+- **Compatibility**: mirrors Ledger v3 RC5 (`a793f9fe`); adds a shared validator without changing existing validators or requiring data migration
+- **Consumers**: Ledger and tools such as Connectivity can use this rule for account type names without applying the account-address charset
+
 ### Asset
 
 Identifies a unit of value (currency, token) carried by a posting.

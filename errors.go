@@ -13,6 +13,12 @@ var (
 	ErrLedgerAccountAddressTooLong      = fmt.Errorf("ledger account address exceeds maximum length of %d bytes", LedgerAccountAddressMaxLength)
 )
 
+// Ledger account type name sentinels.
+var (
+	ErrLedgerAccountTypeNameRequired = errors.New("ledger account type name is required")
+	ErrLedgerAccountTypeNameTooLong  = fmt.Errorf("ledger account type name exceeds maximum length of %d bytes", LedgerAccountTypeNameMaxLength)
+)
+
 // Asset sentinels.
 var (
 	ErrAssetInvalid = errors.New("asset must match [A-Z][A-Z0-9]{0,16}(/[1-9][0-9]{0,2})? with precision in [1, 255]")
