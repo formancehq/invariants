@@ -1,6 +1,9 @@
 package invariants
 
 const (
+	// LedgerAccountTypeNameMaxLength caps ledger account type names in bytes.
+	LedgerAccountTypeNameMaxLength = 256
+
 	// LedgerAccountAddressMaxLength caps ledger account addresses.
 	// Hierarchies typically run 3–5 levels of 10–30 chars (UUID-driven at
 	// most ~140 bytes); the 256-byte bound covers any legitimate nesting
